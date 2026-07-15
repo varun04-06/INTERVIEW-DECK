@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/interviewdeck;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+groq:
+  api-key: ${GROQ_API_KEY:}
+  model: ${MODEL_NAME:openai/gpt-oss-20b}
+  api-url: https://api.groq.com/openai/v1/chat/completions
+
+jwt:
+  secret: ${JWT_SECRET:please-change-this-to-a-random-32-byte-minimum-secret}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+app:
+  # Where the OAuth2 success handler redirects back to, with the JWT attached.
+  frontend-url: ${FRONTEND_URL:http://localhost:8080}
+
+# Google OAuth2 credentials are read directly via @Value in SecurityConfig
+# and used to build the ClientRegistrationRepository bean in Java code.
+# Both env vars below are required for the "Continue with Google" button
+# to work; without them, the app still runs fine with email/password only.
+google:
+  client-id: ${GOOGLE_CLIENT_ID:115117186049-g6rnkhglifslbjk9gouqo5tn4vlrnhc0.apps.googleusercontent.com}
+  client-secret: ${GOOGLE_CLIENT_SECRET:}

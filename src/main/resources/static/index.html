@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Deck — Practice, one card at a time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="desk">
+
+  <!-- ===================== AUTH GATE ===================== -->
+  <section id="auth-gate" class="hidden">
+    <div class="card" style="max-width:420px; margin:60px auto;">
+      <div class="card-eyebrow">Welcome</div>
+      <h1 class="card-title">Pull up a chair.</h1>
+      <p class="card-sub">Sign in to start practicing — your sessions and scores are saved to your account.</p>
+
+      <a href="/oauth2/authorization/google" class="btn btn-google">Continue with Google</a>
+
+      <div class="or-divider"><span>or</span></div>
+
+      <div id="login-form">
+        <label class="field"><span>Email</span><input type="email" id="login-email"></label>
+        <label class="field"><span>Password</span><input type="password" id="login-password"></label>
+        <button id="login-btn" class="btn btn-primary" style="width:100%">Log in</button>
+        <p class="switch-line">No account? <a href="#" id="show-register">Register</a></p>
+      </div>
+
+      <div id="register-form" class="hidden">
+        <label class="field"><span>Name</span><input type="text" id="register-name"></label>
+        <label class="field"><span>Email</span><input type="email" id="register-email"></label>
+        <label class="field"><span>Password</span><input type="password" id="register-password"></label>
+        <button id="register-btn" class="btn btn-primary" style="width:100%">Create account</button>
+        <p class="switch-line">Already have one? <a href="#" id="show-login">Log in</a></p>
+      </div>
+
+      <p id="auth-error" class="error-line"></p>
+    </div>
+  </section>
+
+  <!-- ===================== MAIN APP ===================== -->
+  <div id="app-shell" class="hidden">
+
+    <header class="desk-header">
+      <span class="stamp">INTERVIEW DECK</span>
+      <div class="header-right">
+        <nav class="tabs">
+          <button class="tab-btn active" data-tab="practice">Practice</button>
+          <button class="tab-btn" data-tab="history">History</button>
+        </nav>
+        <span id="user-badge" class="user-badge"></span>
+        <button id="logout-btn" class="btn btn-ghost btn-small">Log out</button>
+      </div>
+    </header>
+
+    <!-- ===================== PRACTICE TAB ===================== -->
+    <section id="tab-practice" class="tab-panel active">
+
+      <div id="setup-card" class="card">
+        <div class="card-eyebrow">New session</div>
+        <h1 class="card-title">Pull a card, take the seat.</h1>
+        <p class="card-sub">Set the room, and the deck will start asking.</p>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Role</span>
+            <input type="text" id="role" placeholder="e.g. AI ML Engineer">
+          </label>
+          <label class="field">
+            <span>Years of experience</span>
+            <input type="number" id="experience" placeholder="e.g. 3" min="0">
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="category">
+              <option>Technical</option>
+              <option>Behavioral</option>
+              <option>System Design</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Difficulty</span>
+            <select id="difficulty">
+              <option>Beginner</option>
+              <option selected>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field" style="margin-bottom:14px;">
+          <span>Resume (PDF, optional) — tailors questions to your background</span>
+          <input type="file" id="resume-file" accept="application/pdf">
+        </label>
+
+        <label class="field" style="margin-bottom:20px;">
+          <span>Job description (optional) — tailors questions to the target role</span>
+          <textarea id="job-description" rows="3" placeholder="Paste a job posting here…"></textarea>
+        </label>
+
+        <button id="start-btn" class="btn btn-primary">Start session</button>
+        <p id="setup-error" class="error-line"></p>
+      </div>
+
+      <div id="session-view" class="hidden">
+
+        <div class="session-strip">
+          <span id="session-meta" class="session-meta"></span>
+          <button id="end-session-btn" class="btn btn-ghost">End session</button>
+        </div>
+
+        <div id="question-card" class="card card-question hidden">
+          <div class="card-eyebrow">Question <span id="q-index">1</span></div>
+          <div class="question-row">
+            <p id="question-text" class="question-text"></p>
+            <button id="speak-btn" class="icon-btn" title="Read question aloud">🔊</button>
+          </div>
+
+          <div class="answer-row">
+            <textarea id="answer-input" rows="7" placeholder="Type your answer, or use the mic…"></textarea>
+            <button id="mic-btn" class="icon-btn mic" title="Speak your answer">🎙️</button>
+          </div>
+          <button id="submit-answer-btn" class="btn btn-primary">Submit answer</button>
+        </div>
+
+        <div id="loading-line" class="loading-line hidden">Thinking…</div>
+
+        <div id="feedback-card" class="card card-feedback hidden">
+          <div class="feedback-head">
+            <div class="card-eyebrow">Feedback</div>
+            <span id="score-badge" class="score-badge">—/10</span>
+          </div>
+
+          <div class="feedback-block">
+            <h3>Strengths</h3>
+            <p id="fb-strengths"></p>
+          </div>
+          <div class="feedback-block">
+            <h3>Weaknesses</h3>
+            <p id="fb-weaknesses"></p>
+          </div>
+          <div class="feedback-block">
+            <h3>Suggested improvements</h3>
+            <p id="fb-improvements"></p>
+          </div>
+          <div class="feedback-block ideal">
+            <h3>Ideal answer</h3>
+            <p id="fb-ideal"></p>
+          </div>
+
+          <button id="next-question-btn" class="btn btn-primary">Next question →</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== HISTORY TAB ===================== -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-eyebrow">The deck so far</div>
+        <h1 class="card-title">Past sessions</h1>
+        <p class="card-sub">Every card you've flipped, kept in the drawer.</p>
+      </div>
+
+      <div id="history-empty" class="empty-line hidden">No sessions yet — start one from the Practice tab.</div>
+      <div id="history-list" class="history-deck"></div>
+
+      <div id="session-detail" class="card hidden">
+        <button id="back-to-list-btn" class="btn btn-ghost">← Back to deck</button>
+        <div id="session-detail-body"></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
